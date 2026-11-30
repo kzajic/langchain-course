@@ -13,27 +13,33 @@ from langchain_tavily import TavilySearch
 from langfuse import get_client
 from langfuse.langchain import CallbackHandler
 
-callback_handler = CallbackHandler()    
+from tavily import TavilyClient
 
-@tool
-def search(query: str) -> str:
-    """
-    Tool that searches over internet
-    Args:
-        query
-    Returns:
-        The search result
-    """
-    print(f"searching for {query}")
-    return 'Tokyo weather is sunny'
+callback_handler = CallbackHandler()  
+
+# custom search tool 
+# tavily = TavilyClient()
+
+# @tool
+# def search(query: str) -> str:
+#     """
+#     Tool that searches over internet
+#     Args:
+#         query
+#     Returns:
+#         The search result
+#     """
+#     print(f"searching for {query}")
+#     return tavily.search(query=query)
 
 
 llm = ChatOpenAI(model="gpt-4o-mini")
-tools = [search]
+#tools = [search]
+tools = [TavilySearch()]
 agent = create_agent(model=llm, tools=tools)
 
 def main():
-    print("Hello from langchain-course!")
+    print("Hello !")
     result = agent.invoke(
         {"messages": HumanMessage(content="What is the weather in Tokyo")},
         config={"callbacks": [callback_handler]},
