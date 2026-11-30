@@ -32,11 +32,20 @@ callback_handler = CallbackHandler()
 #     print(f"searching for {query}")
 #     return tavily.search(query=query)
 
+class Source(BaseModel):
+    """Schema for a source used by the agent"""
+    url:str=Field(description="the url of the source")
+
+class AgentResponse(BaseModel):
+    """Schema for agent response with answer and sources"""
+    answer:str=Field(description="The agent's answer to the query")
+    Sources:List[Source]
+
 
 llm = ChatOpenAI(model="gpt-4o-mini")
 #tools = [search]
 tools = [TavilySearch()]
-agent = create_agent(model=llm, tools=tools)
+agent = create_agent(model=llm, tools=tools, response_format=AgentResponse)
 
 def main():
     print("Hello !")
